@@ -1,18 +1,97 @@
-# RAG OpenAgenda – Chatbot Intelligent pour Événements Culturels
 
-## Description
+# RAG OpenAgenda — AI Event Recommendation Assistant
 
-Ce projet implémente un système RAG (Retrieval-Augmented Generation) permettant de recommander des événements culturels à partir des données OpenAgenda.
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![Mistral AI](https://img.shields.io/badge/Mistral-AI-orange)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-green)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?logo=fastapi)
+![Docker](https://img.shields.io/badge/Docker-Containerization-blue?logo=docker)
+![RAGAS](https://img.shields.io/badge/RAGAS-Evaluation-brightgreen)
+![Pytest](https://img.shields.io/badge/Pytest-Testing-yellow)
 
-Le système utilise :
-- FAISS pour la recherche vectorielle,
-- LangChain pour orchestrer le pipeline RAG,
-- Mistral AI pour générer des réponses naturelles,
-- FastAPI pour exposer le système via une API REST.
+## Présentation du projet
 
----
+Développement d'un assistant intelligent de recommandation d'événements culturels à partir des données ouvertes OpenAgenda.
 
-## Architecture du projet
+Le projet repose sur une architecture RAG (Retrieval-Augmented Generation), combinant recherche vectorielle, traitement du langage naturel et modèles de langage génératifs.
+
+L'objectif est de fournir des réponses contextualisées en s'appuyant sur des données événementielles plutôt que sur les seules connaissances du LLM.
+
+## Objectifs
+
+- Collecter et préparer des données issues d'OpenAgenda.
+- Construire une base de connaissances vectorielle.
+- Développer un pipeline RAG avec LangChain.
+- Générer des recommandations contextualisées avec Mistral AI.
+- Exposer les fonctionnalités via une API REST.
+- Évaluer la qualité des réponses générées.
+- Conteneuriser l'application avec Docker.
+
+## Architecture du système
+
+```mermaid
+flowchart TD
+    A[OpenAgenda Data] --> B[Data Cleaning]
+    B --> C[Hugging Face Embeddings]
+    C --> D[FAISS Vector Index]
+    E[User Question] --> F[Semantic Retrieval]
+    D --> F
+    F --> G[LangChain RAG Pipeline]
+    E --> G
+    G --> H[Mistral AI]
+    H --> I[Contextualized Response]
+    J[FastAPI] --> E
+    I --> J
+```
+
+## Fonctionnalités principales
+
+### Data Engineering
+
+- Collecte des données événementielles.
+- Nettoyage et transformation des données.
+- Préparation des documents pour l'indexation.
+- Génération des représentations vectorielles.
+
+### Retrieval-Augmented Generation
+
+- Recherche sémantique avec FAISS.
+- Récupération des documents pertinents.
+- Orchestration du pipeline avec LangChain.
+- Génération de réponses avec Mistral AI.
+
+### API REST
+
+- Exposition du système RAG avec FastAPI.
+- Interrogation de la base de connaissances.
+- Reconstruction de l'index vectoriel.
+- Documentation interactive Swagger.
+
+### Évaluation et tests
+
+- Jeu de données d'évaluation annoté.
+- Évaluation des réponses avec RAGAS.
+- Tests automatisés avec Pytest.
+- Analyse de la qualité des réponses générées.
+
+## Stack technique
+
+| Domaine | Technologies |
+|---|---|
+| Programmation | Python 3.11 |
+| Intelligence artificielle | Mistral AI |
+| Architecture RAG | LangChain |
+| Embeddings | Hugging Face |
+| Recherche vectorielle | FAISS |
+| API REST | FastAPI, Uvicorn |
+| Évaluation | RAGAS |
+| Tests | Pytest |
+| Conteneurisation | Docker |
+| Versionnement | Git, GitHub |
+| Source de données | OpenAgenda |
+
+## Structure du projet
 
 ```text
 rag-openagenda/
@@ -21,53 +100,28 @@ rag-openagenda/
 ├── faiss_index/
 ├── src/
 ├── tests/
+├── ragas_results.csv
 ├── Dockerfile
 ├── requirements.txt
+├── .dockerignore
+├── .gitignore
 └── README.md
 ```
 
----
-
-## Technologies utilisées
-
-- Python 3.11
-- LangChain
-- FAISS
-- HuggingFace Embeddings
-- Mistral AI
-- FastAPI
-- Uvicorn
-- Pytest
-
----
-
-## Fonctionnement du système RAG
-
-1. Collecte des événements OpenAgenda
-2. Nettoyage et transformation des données
-3. Génération des embeddings
-4. Construction de l’index vectoriel FAISS
-5. Recherche des événements pertinents
-6. Génération de réponse avec Mistral
-
----
-
 ## Installation
 
-### Cloner le projet
+### 1. Cloner le dépôt
 
 ```bash
 git clone https://github.com/userANNA123/rag-openagenda.git
 cd rag-openagenda
 ```
 
-### Créer l’environnement virtuel
+### 2. Créer un environnement virtuel
 
 ```bash
 python -m venv env
 ```
-
-### Activer l’environnement
 
 Windows :
 
@@ -75,31 +129,29 @@ Windows :
 env\Scripts\activate
 ```
 
-Linux/Mac :
+Linux / macOS :
 
 ```bash
 source env/bin/activate
 ```
 
-### Installer les dépendances
+### 3. Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+### 4. Configurer les variables d'environnement
 
-## Variables d’environnement
-
-Créer un fichier `.env` :
+Créer un fichier `.env` à la racine du projet :
 
 ```env
 MISTRAL_API_KEY=your_api_key
 ```
 
----
+Ne jamais publier la clé API sur GitHub.
 
-## Construction de la base vectorielle
+## Construction de l'index vectoriel
 
 ```bash
 python src/data_loader.py
@@ -107,17 +159,13 @@ python src/clean_data.py
 python src/build_faiss_index.py
 ```
 
----
-
-## Lancer le chatbot
+## Lancement du chatbot
 
 ```bash
 python src/chatbot.py
 ```
 
----
-
-## Lancer l’API FastAPI
+## Lancement de l'API FastAPI
 
 ```bash
 uvicorn src.api:app --reload
@@ -125,63 +173,48 @@ uvicorn src.api:app --reload
 
 Documentation Swagger :
 
-```text
 http://127.0.0.1:8000/docs
-```
-
----
 
 ## Endpoints API
 
-### POST /ask
+| Méthode | Endpoint | Description |
+|---|---|---|
+| POST | `/ask` | Interroger le système RAG |
+| POST | `/rebuild` | Reconstruire l'index vectoriel |
 
-Envoie une question au système RAG.
-
-Exemple :
+### Exemple de requête
 
 ```json
 {
-  "question": "Quels événements sont disponibles à Paris ?"
+  "question": "Quels événements culturels sont disponibles à Paris ?"
 }
 ```
 
----
+## Évaluation des performances
 
-### POST /rebuild
+L'évaluation du système repose sur un jeu de données annoté permettant d'analyser la qualité des réponses générées.
 
-Reconstruit la base vectorielle FAISS.
+Méthodes d'évaluation :
 
----
+- Exact Match
+- Similarité sémantique
+- Évaluation manuelle
+- RAGAS
 
-## Tests
+### Fichiers d'évaluation
 
-Lancer les tests :
+- [Dataset d'évaluation](evaluation/evaluation_dataset.json)
+- [Résultats RAGAS](ragas_results.csv)
+
+## Tests automatisés
 
 ```bash
 python -m pytest
 ```
 
----
+## Déploiement avec Docker
 
-## Évaluation
-
-Le projet contient un jeu de test annoté :
-
-```text
-evaluation/evaluation_dataset.json
-```
-
-Les réponses peuvent être évaluées avec :
-- Exact Match
-- Similarité sémantique
-- Évaluation manuelle
-- Ragas
-
----
-
-## Docker
-
-Construire l’image :
+Construire l'image Docker :
 
 ```bash
 docker build -t rag-openagenda .
@@ -190,22 +223,38 @@ docker build -t rag-openagenda .
 Lancer le conteneur :
 
 ```bash
-docker run -p 8000:8000 rag-openagenda
+docker run --env-file .env -p 8000:8000 rag-openagenda
 ```
 
----
+## Compétences mobilisées
 
-## Perspectives d’amélioration
+- Data Cleaning & Data Preparation
+- Natural Language Processing (NLP)
+- Generative AI & Large Language Models
+- Retrieval-Augmented Generation (RAG)
+- Vector Search & Embeddings
+- REST API Development
+- LLM Evaluation
+- Software Testing
+- Docker & Containerization
+- Git & Version Control
 
-- Ajout de mémoire conversationnelle
-- Filtrage avancé des événements
-- Déploiement cloud
-- Authentification API
-- Évaluation automatique avec Ragas
-- Interface web utilisateur
+## Perspectives d'amélioration
 
----
+- Mémoire conversationnelle.
+- Filtrage avancé des événements.
+- Optimisation de la recherche vectorielle.
+- Enrichissement de l'interface utilisateur.
+- Authentification et sécurisation de l'API.
+- Déploiement cloud.
+- Extension du jeu de données d'évaluation.
 
 ## Auteur
 
-Anna Harba
+**Anna Harba**
+
+Data Analyst | Data Science & MLOps
+
+Paris, France
+
+[GitHub Profile](https://github.com/userANNA123)
