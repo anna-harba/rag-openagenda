@@ -190,16 +190,52 @@ http://127.0.0.1:8000/docs
 }
 ```
 
-## Évaluation des performances
 
-L'évaluation du système repose sur un jeu de données annoté permettant d'analyser la qualité des réponses générées.
+## Évaluation et performances
 
-Méthodes d'évaluation :
+Le système RAG a été évalué à l'aide du framework
+RAGAS sur un jeu de 5 questions portant sur les
+événements culturels issus d'OpenAgenda.
 
-- Exact Match
-- Similarité sémantique
-- Évaluation manuelle
-- RAGAS
+### Résultats
+
+| Métrique | Score moyen |
+|---|---:|
+| Faithfulness | 67,47 % |
+| Context Precision | 57,41 % |
+| Context Recall | 20,00 % |
+| Answer Relevancy | Non disponible |
+
+### Analyse des résultats
+
+- Le système présente une fidélité moyenne de
+  67,47 % aux informations récupérées.
+- La précision du contexte atteint 57,41 %.
+- Le Context Recall de 20 % indique une couverture
+  insuffisante des informations de référence.
+- La métrique Answer Relevancy n'a pas fourni
+  de résultats exploitables.
+
+### Axes d'amélioration
+
+- Optimiser la taille et le découpage des chunks.
+- Ajuster le nombre de documents récupérés (Top-K).
+- Tester différentes méthodes d'embeddings.
+- Intégrer une étape de reranking.
+- Améliorer les prompts de génération.
+- Élargir le jeu de questions d'évaluation.
+- Investiguer les valeurs manquantes d'Answer Relevancy.
+
+### Reproductibilité
+
+Les résultats détaillés de l'évaluation sont
+disponibles dans le fichier
+[ragas_results.csv](ragas_results.csv).
+
+Ces résultats constituent une évaluation initiale
+sur un échantillon limité et ne permettent pas
+de généraliser les performances du système.
+
 
 ### Fichiers d'évaluation
 
