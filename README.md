@@ -113,7 +113,7 @@ rag-openagenda/
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/userANNA123/rag-openagenda.git
+git clone https://github.com/anna-harba/rag-openagenda.git
 cd rag-openagenda
 ```
 
@@ -293,4 +293,4 @@ Data Analyst | Data Science & MLOps
 
 Paris, France
 
-[GitHub Profile](https://github.com/userANNA123)
+[GitHub Profile](https://github.com/anna-harba)
